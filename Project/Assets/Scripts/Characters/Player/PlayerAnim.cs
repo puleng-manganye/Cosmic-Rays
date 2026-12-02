@@ -27,6 +27,7 @@ public class PlayerAnim : MonoBehaviour
     private GameObject _player;
     private CharacterController2D _playerController2D;
     private Animator _animator;
+    private PlayerMovement _playerMovement;
 
     // SFX
     public AudioSource sfx;
@@ -40,6 +41,7 @@ public class PlayerAnim : MonoBehaviour
         //_playerMovement = _player.GetComponent<PlayerMovement>();
         _player = GameObject.FindGameObjectWithTag("Player");
         _playerController2D = _player.GetComponent<CharacterController2D>();
+        _playerMovement = _player.GetComponent<PlayerMovement>();
         _animator = GetComponent<Animator>();
         _animator.keepAnimatorStateOnDisable = true;
     }
@@ -51,8 +53,35 @@ public class PlayerAnim : MonoBehaviour
     {
         if (_playerController2D.collisionState.below)
         {
-           // Debug.Log("on ground");
+            // Debug.Log("on ground");
 
+            float horizontalInput = Input.GetAxisRaw("Horizontal");
+
+            // Include touchscreen input
+            if (_playerMovement.touchLeft)
+            {
+                horizontalInput -= 1f;
+            }
+
+            if (_playerMovement.touchRight)
+            {
+                horizontalInput += 1f;
+            }
+
+            horizontalInput = Mathf.Clamp(horizontalInput, -1f, 1f);
+
+            if (horizontalInput > 0 || horizontalInput < 0)
+            {
+                // 1 = Walk
+                _animator.SetInteger("animState", 1);
+            }
+            else
+            {
+                // 0 = Idle
+                _animator.SetInteger("animState", 0);
+            }
+
+            /*
             if (Input.GetAxisRaw("Horizontal") < 0 || Input.GetAxisRaw("Horizontal") > 0)
             {
                 // 1 = walk
@@ -62,7 +91,7 @@ public class PlayerAnim : MonoBehaviour
             {
                 // 0 = idle
                 _animator.SetInteger("animState", 0);
-            }
+            }*/
         }
         else if (!_playerController2D.collisionState.below)
         {

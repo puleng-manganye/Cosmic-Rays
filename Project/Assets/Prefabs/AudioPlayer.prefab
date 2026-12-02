@@ -1,0 +1,276 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6893116159661256485
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6893116159661256487}
+  - component: {fileID: 6893116159661256484}
+  - component: {fileID: 6893116159661256486}
+  m_Layer: 0
+  m_Name: AudioPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6893116159661256487
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6893116159661256485}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -40.156326}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &6893116159661256484
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6893116159661256485}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 243615404827328808, guid: d1937beb3aad25f4bba91b5da469899a,
+    type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &6893116159661256486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6893116159661256485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e5d31182863e03498403eb80239b3fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AudioList:
+  - name: Back
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 7d435c70f8b5b9c4ba4c425fe0c688fe, type: 3}
+    lastTimePlayed: 0
+  - name: Confirm
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: dd4831d7f16404eef93a553329551c28, type: 3}
+    lastTimePlayed: 0
+  - name: Exit Game
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 04b6dd6c6e93fc24ba0461f34983ff45, type: 3}
+    lastTimePlayed: 0
+  - name: Mouse Over
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 480f659b87b05d741aa7680707dc4cb3, type: 3}
+    lastTimePlayed: 0
+  - name: Start Game
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 4c3619c0cb6e1c346aabc36a5361021c, type: 3}
+    lastTimePlayed: 0
+  - name: Player_Jump
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: f68ddfc440159481a8161c58cffafe5b, type: 3}
+    lastTimePlayed: 0
+  - name: Dimamzo_Run
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: d38bdc3d0b6aa87499695d48f1896727, type: 3}
+    - {fileID: 8300000, guid: 78d68af464e80ed4695e63123e00219c, type: 3}
+    - {fileID: 8300000, guid: d17db85a08473644a9e41c40976b2562, type: 3}
+    - {fileID: 8300000, guid: 533950c6bc0f1ae43bcd858fc152d7bf, type: 3}
+    - {fileID: 8300000, guid: a5099cc5998958046935acecf5d7e39f, type: 3}
+    - {fileID: 8300000, guid: 7bc348540fcf9c644b6dc0040bf2d7c8, type: 3}
+    - {fileID: 8300000, guid: 5c3655c21dfc7714689225d943723997, type: 3}
+    - {fileID: 8300000, guid: 938a288038c121a48820ec7864b41a95, type: 3}
+    - {fileID: 8300000, guid: e6d2c277b3c376641992383e50debfeb, type: 3}
+    - {fileID: 8300000, guid: 2eb505a67cb064a4cbea8bb80c2b228f, type: 3}
+    - {fileID: 8300000, guid: 90f7fd55498a59b43b0c5d4e279134ed, type: 3}
+    - {fileID: 8300000, guid: 467d72fdaae0b0546a6f52c501add5a5, type: 3}
+    - {fileID: 8300000, guid: 99facd3cb3e4e5e42a2acb28bd8ed912, type: 3}
+    - {fileID: 8300000, guid: 3dec905b9ed3aef4fa58f1aaf2c154a4, type: 3}
+    - {fileID: 8300000, guid: 2586e700153c72044ac1d47032c7321e, type: 3}
+    - {fileID: 8300000, guid: 7a69631159850024fab69678e3f0e3b7, type: 3}
+    - {fileID: 8300000, guid: cb1d3d0da6c2ee14dbbd34bb35da9d63, type: 3}
+    - {fileID: 8300000, guid: 85a51bccd47c43c45825f3fbddc6fd59, type: 3}
+    - {fileID: 8300000, guid: 4841774c873300c4e8b23711c80b3d99, type: 3}
+    - {fileID: 8300000, guid: c777249dcd5866244a4c4009354099ae, type: 3}
+    lastTimePlayed: 0
+  - name: Dimamzo_Speech
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: b6dde75788d35304f828819c84725c3b, type: 3}
+    - {fileID: 8300000, guid: 87154ef05c06e94468a817db2fd331b1, type: 3}
+    - {fileID: 8300000, guid: dd364d9730243494db668804df07af32, type: 3}
+    - {fileID: 8300000, guid: 375fb6643bcb1c34aa59e5b84f79d163, type: 3}
+    - {fileID: 8300000, guid: 011676fa9d81c1d4eab314f0adeeebc2, type: 3}
+    - {fileID: 8300000, guid: 7f648dd06b9ca89479ae554bb4cd54ac, type: 3}
+    - {fileID: 8300000, guid: 5b1be955b82b48341b4704bdf96012c6, type: 3}
+    - {fileID: 8300000, guid: 5dac1a49c0187b744acdd72dfb3b5c7f, type: 3}
+    - {fileID: 8300000, guid: 6dc218e393b498641bea2685b4f08dfb, type: 3}
+    - {fileID: 8300000, guid: 6dc218e393b498641bea2685b4f08dfb, type: 3}
+    - {fileID: 8300000, guid: 2b27d097c5dbe1a43806c390b9b39ad3, type: 3}
+    - {fileID: 8300000, guid: aad4d7f271ed78c4a95242289671b28c, type: 3}
+    - {fileID: 8300000, guid: 002b80f136c34e146ae032b5b3274462, type: 3}
+    lastTimePlayed: 0
+  - name: Zola_Dead
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 40f8cd5d8a24a4446bf7dcdcc1cc20b7, type: 3}
+    lastTimePlayed: 0
+  - name: Zola_Hit
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 8a97e6728fdd5b845930832ed0a11b34, type: 3}
+    lastTimePlayed: 0
+  - name: Zola_Run
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: da44f7d63dbde874fa95b77a14254a1c, type: 3}
+    lastTimePlayed: 0
+  - name: Zola_Secret
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 299a982a443be3240a3af2a75dc2be77, type: 3}
+    lastTimePlayed: 0
+  - name: Zola_Speech
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 9fb298acd470e9941bda278214015408, type: 3}
+    - {fileID: 8300000, guid: ac18de16ee6d095418ef74e724bd8f4a, type: 3}
+    - {fileID: 8300000, guid: 7037e7de500199e4c8ee8270c65f1531, type: 3}
+    lastTimePlayed: 0
+  - name: Pick Up
+    volume: 1
+    MinTimeBetweenCall: 0
+    loop: 0
+    clip:
+    - {fileID: 8300000, guid: 605c4e1ca9898a64cb9dec97756cf06c, type: 3}
+    lastTimePlayed: 0

@@ -396,26 +396,31 @@ public class StoryManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Return))
         {
-            // Checking which NPC we're talking to
-            if (activeNPC == "")
-            {
-                //Debug.Log("There's no one to talk to");
-            } 
-            else
-            // Start a conversation with an NPC if we're talking to no one
-            {
-                if (!activeDialogue)
-                {
-                    _story.ChoosePathString(activeNPC);
-                    //Debug.Log("Starting convo with " + activeNPC);
-
-                    activeDialogue = true;
-                }
-
-                // Display the next line of dialogue
-                DisplayNextLine();
-            }
+            TalkToNPC();
         }
         #endregion
+    }
+
+    public void TalkToNPC()
+    {
+        // Checking which NPC we're talking to
+        if (activeNPC == "")
+        {
+            //Debug.Log("There's no one to talk to");
+        }
+        else
+        // Start a conversation with an NPC if we're talking to no one
+        {
+            if (!activeDialogue)
+            {
+                _story.ChoosePathString(activeNPC);
+                //Debug.Log("Starting convo with " + activeNPC);
+
+                activeDialogue = true;
+            }
+
+            // Display the next line of dialogue
+            DisplayNextLine();
+        }
     }
 }

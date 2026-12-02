@@ -97,7 +97,7 @@ public class Inventory : MonoBehaviour
 
     // This block lets us cycle the current item in our inventory,
     // this could be used to set an active item, for example.
-    private void CycleInventory()
+    public void CycleInventory()
     {
         if (_itemCount < inventorySize - 1)
         {

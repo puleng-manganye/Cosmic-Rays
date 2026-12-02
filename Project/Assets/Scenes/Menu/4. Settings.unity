@@ -4159,9 +4159,13 @@ MonoBehaviour:
 
     Right Arrow
 
-    Space
+    A
 
-    Enter'
+    B
+
+    C
+
+    D'
 --- !u!222 &716466364
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9036,7 +9040,11 @@ MonoBehaviour:
     - Jump
 
     -
-    Dialogue'
+    Dialogue
+
+    - Inventory
+
+    - Shoot'
 --- !u!222 &1411411185
 CanvasRenderer:
   m_ObjectHideFlags: 0

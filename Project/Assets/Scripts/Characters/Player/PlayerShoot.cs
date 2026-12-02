@@ -85,7 +85,7 @@ public class PlayerShoot : MonoBehaviour
 
     #region Shoot
 
-    private void Shoot()
+    public void Shoot()
     {   
         // Candy Corn
         _levelManager.AddCandyToBag(candy);

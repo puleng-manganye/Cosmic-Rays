@@ -20,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
 {
 	#region  Fields
 	///////////////////////////////////////////////////////////////
-   
+
 	#region Initializations:
 
 	// A reference to the Character Controller
@@ -40,6 +40,13 @@ public class PlayerMovement : MonoBehaviour
 	#region Movement
 	[Header("Movement")]
 
+	[Header("Touchscreen Controls")]
+	public bool useTouchControls = true;
+
+	public bool touchLeft;
+	public bool touchRight;
+	private bool touchJumpPressed;
+
 	// Grvaity
 	public float gravity = -25f;
 
@@ -54,10 +61,14 @@ public class PlayerMovement : MonoBehaviour
 
 	// Air Turn Speed
 	public float airTurnSpeed = 5.0f;
+
+	// Joystick
+	public Joystick joystick;
+
 	#endregion
 
 	#region Jumping
-	[Header("Jumping")] 
+	[Header("Jumping")]
 
 	// Double Jump On
 	public bool doubleJumpOn;
@@ -128,7 +139,7 @@ public class PlayerMovement : MonoBehaviour
 	// -1 = left
 	// 0 = stationary
 	// 1 = right
-	public int _movementDirection; 
+	public int _movementDirection;
 	#endregion
 
 	#region Private Fields:
@@ -153,7 +164,7 @@ public class PlayerMovement : MonoBehaviour
 
 	// Max Jumps
 	private int _maxJumps = 2;
-	
+
 	// Box Collider
 	private Collider2D _boxCollider;
 
@@ -224,14 +235,23 @@ public class PlayerMovement : MonoBehaviour
 
 		// Check to see if we're in contact with a wall so that we can wall-jump.
 		_canWallJump = _controller.collisionState.right || _controller.collisionState.left;
-		 
+
 		// If we're on the ground, reset the jump counter for the double jump.
 		if (_controller.isGrounded)
 			_jumpCounter = 0;
 
 		// If the player presses the jump button, call the 'Jump()' function.
-		if (Input.GetButtonDown("Jump") && _jumpCounter < _maxJumps && (_controller.isGrounded || _canDoubleJump))
+		//if (Input.GetButtonDown("Jump") && _jumpCounter < _maxJumps && (_controller.isGrounded || _canDoubleJump))
+		//Jump();
+
+		bool jumpPressed = Input.GetButtonDown("Jump") || touchJumpPressed;
+
+		if (jumpPressed && _jumpCounter < _maxJumps && (_controller.isGrounded || _canDoubleJump))
+		{
 			Jump();
+		}
+
+		touchJumpPressed = false;
 
 		// Add gravity to the '_velocity' variable.
 		_velocity.y += gravity * delta * (Input.GetKey(glideButton) && glideOn && _velocity.y < 0 ? glideMod : 1f);
@@ -243,27 +263,84 @@ public class PlayerMovement : MonoBehaviour
 	}
 	#endregion
 
+	#region Touchscreen buttons
+
+	// Left movement button
+	public void SetMoveLeft(bool pressed)
+	{
+		touchLeft = pressed;
+	}
+
+	// Right movement button
+	public void SetMoveRight(bool pressed)
+	{
+		touchRight = pressed;
+	}
+
+	// Jump button
+	public void PressJump()
+	{
+		touchJumpPressed = true;
+	}
+
+	#endregion
+
 	#region Movement Functions
 
 	private void InitialMovementCalculations(float delta)
 	{
-		// If the player is pressing the left or right button, call the flip function.
-		if (Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.0f)
+		/*
+        // If the player is pressing the left or right button, call the flip function.
+        if (Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.0f)
 			Flip();
+
 		// Calculate direction based on player input.
 		_direction = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+
+		_direction = _direction.normalized;
+		*/
+
+		// Get keyboard input.
+		float horizontalInput = Input.GetAxisRaw("Horizontal");
+
+		// Add touchscreen input.
+		if (useTouchControls)
+		{
+			if (touchLeft)
+			{
+				horizontalInput -= 1f;
+			}
+
+			if (touchRight)
+			{
+				horizontalInput += 1f;
+			}
+		}
+
+		// Clamp input between -1 and 1.
+		horizontalInput = Mathf.Clamp(horizontalInput, -1f, 1f);
+
+		// Flip player graphics.
+		if (Mathf.Abs(horizontalInput) > 0.0f)
+		{
+			Flip();
+		}
+
+		// Calculate direction.
+		_direction = new Vector2(horizontalInput, Input.GetAxisRaw("Vertical"));
+
 		_direction = _direction.normalized;
 
 		//if (_controller.isGrounded)       
-			//_velocity.y = 0;
+		//_velocity.y = 0;
 
 		GetGroundType();
-		
+
 		// Set x velocity with some smoothing to simulate momentum.
 		if (!wallJumping)
 		{
 			var smoothedMovementFactor = _controller.isGrounded ? groundTurnSpeed : airTurnSpeed;
-			_velocity.x = Mathf.Lerp(_velocity.x, _direction.x * moveSpeed, 
+			_velocity.x = Mathf.Lerp(_velocity.x, _direction.x * moveSpeed,
 									accelerationCurve.Evaluate(smoothedMovementFactor * delta));
 		}
 
@@ -332,7 +409,7 @@ public class PlayerMovement : MonoBehaviour
 			transform.SetParent(null);
 			_tempMovingPlatform = null;
 		}
-	   
+
 	}
 
 	private void Flip()
@@ -396,15 +473,15 @@ public class PlayerMovement : MonoBehaviour
 	{
 		// Wall-jumping conditions. Casts rays from the bottom of the controller
 		// to see if we're high enough off the ground to wall jump: 
-		if (_canWallJump && 
+		if (_canWallJump &&
 			wallJumpOn &&
-			!_controller.isGrounded && 
+			!_controller.isGrounded &&
 			(Physics2D.Raycast
 			(_bottomLeft, Vector3.down, Mathf.Infinity, wallJumpMask).distance >= minWallJumpHeight ||
 			Physics2D.Raycast
 			(_bottomMid, Vector3.down, Mathf.Infinity, wallJumpMask).distance >= minWallJumpHeight ||
 			Physics2D.Raycast
-			(_bottomRight, Vector3.down, Mathf.Infinity, wallJumpMask).distance >= minWallJumpHeight))        
+			(_bottomRight, Vector3.down, Mathf.Infinity, wallJumpMask).distance >= minWallJumpHeight))
 		{
 			WallJump();
 		}
@@ -420,7 +497,7 @@ public class PlayerMovement : MonoBehaviour
 			}
 			// If we're double jumping, apply a fraction of the force 
 			// of a normal jump (amount determined by 'doubleJumpMod' variable).
-			else if (!Input.GetKey(KeyCode.DownArrow) && _jumpCounter < _maxJumps && 
+			else if (!Input.GetKey(KeyCode.DownArrow) && _jumpCounter < _maxJumps &&
 					_canDoubleJump && doubleJumpOn)
 			{
 				_velocity.y = Mathf.Sqrt(2f * jumpHeight * -gravity * doubleJumpMod);
@@ -442,8 +519,8 @@ public class PlayerMovement : MonoBehaviour
 		}
 		else if (_controller.collisionState.left)
 		{
-			_velocity = new Vector3(jumpHeight * wallJumpForce, 
-									Mathf.Sqrt(2f * jumpHeight * -gravity * doubleJumpMod), 
+			_velocity = new Vector3(jumpHeight * wallJumpForce,
+									Mathf.Sqrt(2f * jumpHeight * -gravity * doubleJumpMod),
 									0f);
 		}
 		StartCoroutine(WallJumpWait());
@@ -466,34 +543,34 @@ public class PlayerMovement : MonoBehaviour
 									transform.position.y + (_boxCollider.bounds.size.y * 0.5f),
 									_boxCollider.bounds.center.z);
 		// Bottom points:
-		_bottomLeft = new Vector3(transform.position.x - (_boxCollider.bounds.size.x * 0.5f),    
-									transform.position.y - (_boxCollider.bounds.size.y * 0.5f),   
-									transform.position.z);                                  
-		_bottomMid = new Vector3(transform.position.x, 
-									transform.position.y - (_boxCollider.bounds.size.y * 0.5f), 
+		_bottomLeft = new Vector3(transform.position.x - (_boxCollider.bounds.size.x * 0.5f),
+									transform.position.y - (_boxCollider.bounds.size.y * 0.5f),
+									transform.position.z);
+		_bottomMid = new Vector3(transform.position.x,
+									transform.position.y - (_boxCollider.bounds.size.y * 0.5f),
 									_boxCollider.bounds.center.z);
-		_bottomRight = new Vector3(transform.position.x + (_boxCollider.bounds.size.x * 0.5f), 
-									transform.position.y - (_boxCollider.bounds.size.y * 0.5f), 
+		_bottomRight = new Vector3(transform.position.x + (_boxCollider.bounds.size.x * 0.5f),
+									transform.position.y - (_boxCollider.bounds.size.y * 0.5f),
 									_boxCollider.bounds.center.z);
 		// Left points:
-		_leftMid = new Vector3(transform.position.x - (_boxCollider.bounds.size.x * 0.5f), 
-									transform.position.y, 
+		_leftMid = new Vector3(transform.position.x - (_boxCollider.bounds.size.x * 0.5f),
+									transform.position.y,
 									transform.position.z);
-		_leftTop = new Vector3(transform.position.x - (_boxCollider.bounds.size.x * 0.5f), 
-									transform.position.y + (_boxCollider.bounds.size.y * 0.5f), 
+		_leftTop = new Vector3(transform.position.x - (_boxCollider.bounds.size.x * 0.5f),
+									transform.position.y + (_boxCollider.bounds.size.y * 0.5f),
 									transform.position.z);
-		_leftBottom = new Vector3(transform.position.x - (_boxCollider.bounds.size.x * 0.5f), 
-									transform.position.y - (_boxCollider.bounds.size.y * 0.5f), 
+		_leftBottom = new Vector3(transform.position.x - (_boxCollider.bounds.size.x * 0.5f),
+									transform.position.y - (_boxCollider.bounds.size.y * 0.5f),
 									transform.position.z);
 		// Right points:
-		_rightMid = new Vector3(transform.position.x + (_boxCollider.bounds.size.x * 0.5f), 
-									transform.position.y, 
+		_rightMid = new Vector3(transform.position.x + (_boxCollider.bounds.size.x * 0.5f),
+									transform.position.y,
 									transform.position.z);
-		_rightTop = new Vector3(transform.position.x + (_boxCollider.bounds.size.x * 0.5f), 
-									transform.position.y + (_boxCollider.bounds.size.y * 0.5f), 
+		_rightTop = new Vector3(transform.position.x + (_boxCollider.bounds.size.x * 0.5f),
+									transform.position.y + (_boxCollider.bounds.size.y * 0.5f),
 									transform.position.z);
-		_rightBottom = new Vector3(transform.position.x + (_boxCollider.bounds.size.x * 0.5f), 
-									transform.position.y - (_boxCollider.bounds.size.y * 0.5f), 
+		_rightBottom = new Vector3(transform.position.x + (_boxCollider.bounds.size.x * 0.5f),
+									transform.position.y - (_boxCollider.bounds.size.y * 0.5f),
 									transform.position.z);
 
 		// These are debug Rays that are used to check whether 
@@ -532,5 +609,29 @@ public class PlayerMovement : MonoBehaviour
 		yield return new WaitForSeconds(wallJumpWaitTime);
 		wallJumping = false;
 	}
-	#endregion
+    #endregion
+
+    #region Buttons
+
+    public void LeftDown()
+    {
+        SetMoveLeft(true);
+    }
+
+    public void LeftUp()
+    {
+        SetMoveLeft(false);
+    }
+
+    public void RightDown()
+    {
+        SetMoveRight(true);
+    }
+
+    public void RightUp()
+    {
+        SetMoveRight(false);
+    }
+
+    #endregion
 }
